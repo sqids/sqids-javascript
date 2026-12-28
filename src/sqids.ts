@@ -629,7 +629,7 @@ export default class Sqids {
     }
 
     const areAllNumbersInRange = numbers.every(
-      (n) => n >= 0 && n <= this.maxValue(),
+      (n) => Number.isInteger(n) && n >= 0 && n <= this.maxValue(),
     )
     if (!areAllNumbersInRange) {
       throw new Error(

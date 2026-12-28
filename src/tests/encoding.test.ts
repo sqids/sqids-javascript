@@ -131,6 +131,8 @@ describe('encoding', () => {
     const encodingError = `Encoding supports numbers between 0 and ${Number.MAX_SAFE_INTEGER}`
 
     expect(() => sqids.encode([-1])).toThrow(encodingError)
+    expect(() => sqids.encode([1.5])).toThrow(encodingError)
+    expect(() => sqids.encode([NaN])).toThrow(encodingError)
     expect(() => sqids.encode([Number.MAX_SAFE_INTEGER + 1])).toThrow(
       encodingError,
     )
